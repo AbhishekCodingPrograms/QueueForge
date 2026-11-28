@@ -1,0 +1,10 @@
+build/
+data/
+*.exe
+*.o
+*.obj
+*.log
+admin-dashboard/node_modules/
+admin-dashboard/dist/
+.vscode/
+.idea/

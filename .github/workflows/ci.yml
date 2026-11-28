@@ -1,0 +1,29 @@
+name: QueueForge CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  cpp-build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure & Build C++20
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j4
+      - name: Run Unit & Integration Tests
+        run: ctest --test-dir build --output-on-failure
+
+  dashboard-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: admin-dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install && npm run build
