@@ -1,5 +1,6 @@
 #include "queueforge/management/http_server.hpp"
 
+#include <algorithm>
 #include <sstream>
 #include <string>
 
@@ -23,6 +24,11 @@ bool HttpManagementServer::start() {
 void HttpManagementServer::stop() {
     if (running_.exchange(false)) {
         if (listen_sock_ != INVALID_SOCK) {
+#ifdef _WIN32
+            ::shutdown(listen_sock_, SD_BOTH);
+#else
+            ::shutdown(listen_sock_, SHUT_RDWR);
+#endif
             net::close_socket(listen_sock_);
             listen_sock_ = INVALID_SOCK;
         }

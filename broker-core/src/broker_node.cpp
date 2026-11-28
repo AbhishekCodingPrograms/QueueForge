@@ -1,5 +1,6 @@
 #include "queueforge/broker/broker_node.hpp"
 
+#include <algorithm>
 #include <sstream>
 
 namespace queueforge::broker {

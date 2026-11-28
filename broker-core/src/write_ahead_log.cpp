@@ -1,5 +1,6 @@
 #include "queueforge/broker/storage/write_ahead_log.hpp"
 
+#include <algorithm>
 #include <cstring>
 #include <iostream>
 #include <mutex>

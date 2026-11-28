@@ -2,6 +2,9 @@
 
 #include <cstring>
 #include <mutex>
+#ifndef _WIN32
+  #include <sys/time.h>
+#endif
 
 namespace queueforge::net {
 
