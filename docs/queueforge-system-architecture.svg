@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1220" viewBox="0 0 1920 1220" role="img" aria-label="QueueForge system architecture diagram"><defs><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#1467A5"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#B76A11"/></marker><marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#7047A0"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#187551"/></marker></defs><rect width="1920" height="1220" fill="#FFFFFF"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="34" y="53" fill="#142B43" font-size="42" font-weight="700" text-anchor="start">QueueForge</text>
+<text x="288" y="53" fill="#1467A5" font-size="24" font-weight="700" text-anchor="start">SYSTEM ARCHITECTURE</text>
+<text x="35" y="83" fill="#506379" font-size="18" font-weight="400" text-anchor="start">C++20 distributed message queue  /  event streaming  /  current implementation</text>
+<text x="1885" y="53" fill="#506379" font-size="15" font-weight="700" text-anchor="end">ENGINEERING OVERVIEW</text>
+<rect x="30" y="110" width="270" height="820" rx="16" fill="#F8FAFD" stroke="#D5DFEA" stroke-width="1.5"/>
+<rect x="31" y="111" width="268" height="70" rx="15" fill="#EDF3F9" stroke="none" stroke-width="0"/>
+<text x="48" y="139" fill="#142B43" font-size="22" font-weight="700" text-anchor="start">CLIENTS</text>
+<text x="48" y="161" fill="#506379" font-size="15" font-weight="400" text-anchor="start">C++ SDKs &amp; applications</text>
+<rect x="318" y="110" width="1120" height="820" rx="16" fill="#F8FAFD" stroke="#D5DFEA" stroke-width="1.5"/>
+<rect x="319" y="111" width="1118" height="70" rx="15" fill="#EDF3F9" stroke="none" stroke-width="0"/>
+<text x="336" y="139" fill="#142B43" font-size="22" font-weight="700" text-anchor="start">BROKER NODE 1</text>
+<text x="336" y="161" fill="#506379" font-size="15" font-weight="400" text-anchor="start">Initial leader  •  TCP 9092 / HTTP 8080</text>
+<rect x="1456" y="110" width="434" height="820" rx="16" fill="#F8FAFD" stroke="#D5DFEA" stroke-width="1.5"/>
+<rect x="1457" y="111" width="432" height="70" rx="15" fill="#EDF3F9" stroke="none" stroke-width="0"/>
+<text x="1474" y="139" fill="#142B43" font-size="22" font-weight="700" text-anchor="start">CLUSTER CONTROL</text>
+<text x="1474" y="161" fill="#506379" font-size="15" font-weight="400" text-anchor="start">Peer replication and leader election</text>
+<text x="344" y="207" fill="#1467A5" font-size="16" font-weight="700" text-anchor="start">PUBLISH / INGEST</text>
+<text x="344" y="477" fill="#1467A5" font-size="16" font-weight="700" text-anchor="start">CONSUME / ACKNOWLEDGE</text>
+<rect x="51" y="221" width="228" height="65" rx="10" fill="#F1F7FC" stroke="#1467A5" stroke-width="1.5"/>
+<text x="165" y="247.5" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">Producer application</text>
+<text x="165" y="269.5" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Order API / event source</text>
+<rect x="51" y="317" width="228" height="84" rx="10" fill="#F1F7FC" stroke="#1467A5" stroke-width="1.5"/>
+<text x="165" y="342" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">C++ Producer SDK</text>
+<text x="165" y="364" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Serialize + PRODUCE</text>
+<text x="165" y="386" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Optional authentication</text>
+<path d="M165 286V317" fill="none" stroke="#1467A5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-blue)" />
+<rect x="342" y="307" width="176" height="98" rx="10" fill="#F1F7FC" stroke="#1467A5" stroke-width="1.5"/>
+<text x="430" y="339" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">TCP server</text>
+<text x="430" y="361" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">FrameCodec</text>
+<text x="430" y="383" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Binary frames</text>
+<rect x="545" y="307" width="174" height="98" rx="10" fill="#F1F7FC" stroke="#1467A5" stroke-width="1.5"/>
+<text x="632" y="339" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">BrokerNode</text>
+<text x="632" y="361" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">Command handler</text>
+<text x="632" y="383" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Dispatch</text>
+<rect x="746" y="307" width="154" height="98" rx="10" fill="#F1F7FC" stroke="#1467A5" stroke-width="1.5"/>
+<text x="823" y="350" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">Topic manager</text>
+<text x="823" y="372" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Create / find topic</text>
+<rect x="927" y="307" width="160" height="98" rx="10" fill="#F1F7FC" stroke="#1467A5" stroke-width="1.5"/>
+<text x="1007" y="339" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">Partition router</text>
+<text x="1007" y="361" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">FNV-1a modulo</text>
+<text x="1007" y="383" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">or round robin</text>
+<rect x="1115" y="237" width="300" height="222" rx="10" fill="#FFFFFF" stroke="#D5DFEA" stroke-width="1.5"/>
+<text x="1265" y="353" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle"></text>
+<text x="1134" y="263" fill="#142B43" font-size="20" font-weight="700" text-anchor="start">Partition WALs (per topic)</text>
+<rect x="1134" y="278" width="262" height="43" rx="7" fill="#F1F7FC" stroke="#1467A5" stroke-width="1.2"/>
+<text x="1147" y="305" fill="#142B43" font-size="17" font-weight="700" text-anchor="start">P0  •  Append-only log</text>
+<rect x="1134" y="329" width="262" height="43" rx="7" fill="#F1F7FC" stroke="#1467A5" stroke-width="1.2"/>
+<text x="1147" y="356" fill="#142B43" font-size="17" font-weight="700" text-anchor="start">P1  •  Append-only log</text>
+<rect x="1134" y="380" width="262" height="43" rx="7" fill="#F1F7FC" stroke="#1467A5" stroke-width="1.2"/>
+<text x="1147" y="407" fill="#142B43" font-size="17" font-weight="700" text-anchor="start">P2  •  Append-only log</text>
+<path d="M279 341H342" fill="none" stroke="#1467A5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-blue)" />
+<text x="309" y="330" fill="#1467A5" font-size="14" font-weight="700" text-anchor="middle">send</text>
+<path d="M342 379H279" fill="none" stroke="#1467A5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-blue)" />
+<text x="309" y="397" fill="#1467A5" font-size="14" font-weight="700" text-anchor="middle">ACK</text>
+<path d="M518 336H545" fill="none" stroke="#1467A5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-blue)" />
+<path d="M545 379H518" fill="none" stroke="#1467A5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-blue)" />
+<path d="M719 356H746" fill="none" stroke="#1467A5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-blue)" />
+<path d="M900 356H927" fill="none" stroke="#1467A5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-blue)" />
+<path d="M1087 356H1115" fill="none" stroke="#1467A5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-blue)" />
+<rect x="545" y="221" width="174" height="59" rx="10" fill="#FFFFFF" stroke="#D5DFEA" stroke-width="1.5"/>
+<text x="632" y="244.5" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">Token auth</text>
+<text x="632" y="266.5" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Optional; TCP clients</text>
+<rect x="746" y="221" width="154" height="59" rx="10" fill="#FFFFFF" stroke="#D5DFEA" stroke-width="1.5"/>
+<text x="823" y="244.5" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">Rate limiter</text>
+<text x="823" y="266.5" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Produce only</text>
+<path d="M620 307V280" fill="none" stroke="#1467A5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#arr-blue)"/>
+<path d="M675 307V293H823V280" fill="none" stroke="#1467A5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#arr-blue)"/>
+<rect x="51" y="527" width="228" height="106" rx="10" fill="#F1F7FC" stroke="#1467A5" stroke-width="1.5"/>
+<text x="165" y="563" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">C++ Consumer SDK</text>
+<text x="165" y="585" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">JOIN_GROUP / CONSUME</text>
+<text x="165" y="607" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">ACK / NACK / SEEK / COMMIT</text>
+<rect x="51" y="693" width="228" height="107" rx="10" fill="#F1F7FC" stroke="#1467A5" stroke-width="1.5"/>
+<text x="165" y="729.5" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">Consumer services</text>
+<text x="165" y="751.5" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Payment • Inventory</text>
+<text x="165" y="773.5" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Email • Other</text>
+<path d="M165 633V693" fill="none" stroke="#1467A5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-blue)" marker-start="url(#arr-blue)"/>
+<text x="177" y="665" fill="#1467A5" font-size="14" font-weight="700" text-anchor="start">events / results</text>
+<rect x="342" y="527" width="218" height="106" rx="10" fill="#F1F7FC" stroke="#1467A5" stroke-width="1.5"/>
+<text x="451" y="563" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">TCP + BrokerNode</text>
+<text x="451" y="585" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Same entry &amp; dispatcher</text>
+<text x="451" y="607" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">as publishing lane</text>
+<rect x="789" y="527" width="272" height="106" rx="10" fill="#F1F7FC" stroke="#1467A5" stroke-width="1.5"/>
+<text x="925" y="563" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">Consumer groups</text>
+<text x="925" y="585" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Partition assignment</text>
+<text x="925" y="607" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Fetch &amp; in-flight state</text>
+<path d="M279 550H342" fill="none" stroke="#1467A5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-blue)" />
+<text x="311" y="539" fill="#1467A5" font-size="14" font-weight="700" text-anchor="middle">request</text>
+<path d="M342 606H279" fill="none" stroke="#1467A5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-blue)" />
+<text x="310" y="624" fill="#1467A5" font-size="14" font-weight="700" text-anchor="middle">response</text>
+<path d="M560 550H789" fill="none" stroke="#1467A5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-blue)" />
+<text x="675" y="540" fill="#1467A5" font-size="14" font-weight="700" text-anchor="middle">CONSUME / JOIN_GROUP</text>
+<path d="M789 606H560" fill="none" stroke="#1467A5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-blue)" />
+<text x="675" y="625" fill="#1467A5" font-size="14" font-weight="700" text-anchor="middle">CONSUME_RESPONSE</text>
+<path d="M1061 550H1142V459" fill="none" stroke="#1467A5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-blue)" />
+<text x="1105" y="539" fill="#1467A5" font-size="14" font-weight="700" text-anchor="middle">read</text>
+<path d="M1308 459V606H1061" fill="none" stroke="#1467A5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-blue)" />
+<text x="1204" y="597" fill="#1467A5" font-size="14" font-weight="700" text-anchor="middle">message batch</text>
+<rect x="1115" y="649" width="300" height="83" rx="10" fill="#FFFFFF" stroke="#D5DFEA" stroke-width="1.5"/>
+<text x="1265" y="673.5" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">Crash recovery</text>
+<text x="1265" y="695.5" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Read WAL • validate CRC32</text>
+<text x="1265" y="717.5" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Rebuild offset index</text>
+<path d="M1370 459V649" fill="none" stroke="#1467A5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#arr-blue)" />
+<rect x="342" y="689" width="218" height="86" rx="10" fill="#F1F7FC" stroke="#1467A5" stroke-width="1.5"/>
+<text x="451" y="726" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">ACK / NACK handler</text>
+<text x="451" y="748" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Process consumer result</text>
+<path d="M451 633V689" fill="none" stroke="#1467A5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-blue)" />
+<text x="462" y="662" fill="#1467A5" font-size="14" font-weight="700" text-anchor="start">ACK / NACK</text>
+<rect x="603" y="689" width="220" height="86" rx="10" fill="#F1F7FC" stroke="#1467A5" stroke-width="1.5"/>
+<text x="713" y="726" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">Committed offsets</text>
+<text x="713" y="748" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">In-memory per group</text>
+<path d="M560 714H603" fill="none" stroke="#1467A5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-blue)" />
+<text x="581" y="703" fill="#1467A5" font-size="14" font-weight="700" text-anchor="middle">ACK</text>
+<rect x="603" y="807" width="220" height="88" rx="10" fill="#FFF6E7" stroke="#B76A11" stroke-width="1.5"/>
+<text x="713" y="834" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">Retry scheduler</text>
+<text x="713" y="856" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Min-heap</text>
+<text x="713" y="878" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Exponential backoff</text>
+<path d="M451 775V851H603" fill="none" stroke="#B76A11" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-amber)" />
+<text x="509" y="838" fill="#B76A11" font-size="14" font-weight="700" text-anchor="middle">NACK</text>
+<rect x="870" y="807" width="212" height="88" rx="10" fill="#FFF6E7" stroke="#B76A11" stroke-width="1.5"/>
+<text x="976" y="845" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">Retry append</text>
+<text x="976" y="867" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Original partition</text>
+<rect x="1150" y="807" width="265" height="88" rx="10" fill="#FFF6E7" stroke="#B76A11" stroke-width="1.5"/>
+<text x="1282.5" y="845" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">Dead-letter topic</text>
+<text x="1282.5" y="867" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">&lt;topic>.dlq WAL</text>
+<path d="M823 831H870" fill="none" stroke="#B76A11" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-amber)" />
+<text x="846" y="820" fill="#B76A11" font-size="14" font-weight="700" text-anchor="middle">retry</text>
+<path d="M713 895V910H1282V895" fill="none" stroke="#B76A11" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-amber)" />
+<text x="997" y="905" fill="#B76A11" font-size="14" font-weight="700" text-anchor="middle">exhausted</text>
+<path d="M1082 831H1101V766H1425V413H1415" fill="none" stroke="#B76A11" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-amber)" />
+<text x="1374" y="758" fill="#B76A11" font-size="14" font-weight="700" text-anchor="middle">append retry</text>
+
+<rect x="1478" y="200" width="390" height="91" rx="10" fill="#F6F1FC" stroke="#7047A0" stroke-width="1.5"/>
+<text x="1673" y="228.5" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">Broker 1 coordination</text>
+<text x="1673" y="250.5" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Leader election manager (same node)</text>
+<text x="1673" y="272.5" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Replication manager (same node)</text>
+<rect x="1490" y="354" width="366" height="96" rx="10" fill="#F6F1FC" stroke="#7047A0" stroke-width="1.5"/>
+<text x="1673" y="385" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">Broker 2  •  initial follower</text>
+<text x="1673" y="407" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">TCP 9093 / HTTP 8081</text>
+<text x="1673" y="429" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Local partition WALs</text>
+<rect x="1490" y="544" width="366" height="96" rx="10" fill="#F6F1FC" stroke="#7047A0" stroke-width="1.5"/>
+<text x="1673" y="575" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">Broker 3  •  initial follower</text>
+<text x="1673" y="597" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">TCP 9094 / HTTP 8082</text>
+<text x="1673" y="619" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Local partition WALs</text>
+<path d="M1540 291V354" fill="none" stroke="#7047A0" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#arr-purple)" />
+<text x="1552" y="326" fill="#7047A0" font-size="14" font-weight="700" text-anchor="start">heartbeat</text>
+<path d="M1795 291V354" fill="none" stroke="#7047A0" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-purple)" marker-start="url(#arr-purple)"/>
+<text x="1782" y="326" fill="#7047A0" font-size="14" font-weight="700" text-anchor="end">replicate / ACK</text>
+<path d="M1500 291H1470V592H1490" fill="none" stroke="#7047A0" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#arr-purple)" />
+<path d="M1846 291H1878V592H1856" fill="none" stroke="#7047A0" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-purple)" marker-start="url(#arr-purple)"/>
+<text x="1673" y="482" fill="#7047A0" font-size="16" font-weight="700" text-anchor="middle">Heartbeats to both peers</text>
+<text x="1673" y="504" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Replication requests and peer ACKs</text>
+<rect x="1478" y="689" width="390" height="106" rx="10" fill="#F6F1FC" stroke="#7047A0" stroke-width="1.5"/>
+<text x="1673" y="714" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">Election &amp; replication rules</text>
+<text x="1673" y="736" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">500 ms heartbeat / 3 s timeout</text>
+<text x="1673" y="758" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Leader + topic replication factor > 1</text>
+<text x="1673" y="780" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Peer ACKs are not quorum-enforced</text>
+<text x="1478" y="834" fill="#506379" font-size="15" font-weight="400" text-anchor="start">Initial leader: lowest node ID.</text>
+<text x="1478" y="856" fill="#506379" font-size="15" font-weight="400" text-anchor="start">Term-based Bully/Raft-inspired election.</text>
+<rect x="30" y="949" width="1860" height="168" rx="16" fill="#F5FAF7" stroke="#CDE2D6" stroke-width="1.5"/>
+<text x="50" y="979" fill="#187551" font-size="21" font-weight="700" text-anchor="start">OBSERVABILITY</text>
+<text x="50" y="1004" fill="#506379" font-size="16" font-weight="400" text-anchor="start">HTTP and metrics</text>
+<rect x="272" y="971" width="280" height="62" rx="10" fill="#EDF8F2" stroke="#187551" stroke-width="1.5"/>
+<text x="412" y="996" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">Broker 1 HTTP API</text>
+<text x="412" y="1018" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">/api/overview • /api/topics</text>
+<rect x="637" y="971" width="300" height="62" rx="10" fill="#EDF8F2" stroke="#187551" stroke-width="1.5"/>
+<text x="787" y="996" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">React + Tailwind dashboard</text>
+<text x="787" y="1018" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Polls broker 1 every 2 s</text>
+<path d="M552 1001H637" fill="none" stroke="#187551" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-green)" marker-start="url(#arr-green)"/>
+<rect x="272" y="1044" width="280" height="58" rx="10" fill="#EDF8F2" stroke="#187551" stroke-width="1.5"/>
+<text x="412" y="1067" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">All three broker /metrics</text>
+<text x="412" y="1089" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Counters + connections</text>
+<rect x="637" y="1044" width="300" height="58" rx="10" fill="#EDF8F2" stroke="#187551" stroke-width="1.5"/>
+<text x="787" y="1067" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">Prometheus</text>
+<text x="787" y="1089" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Scrapes every 5 seconds</text>
+<rect x="1030" y="1044" width="245" height="58" rx="10" fill="#EDF8F2" stroke="#187551" stroke-width="1.5"/>
+<text x="1152.5" y="1067" fill="#142B43" font-size="19" font-weight="700" text-anchor="middle">Grafana</text>
+<text x="1152.5" y="1089" fill="#506379" font-size="15" font-weight="400" text-anchor="middle">Metrics visualization</text>
+<path d="M552 1073H637" fill="none" stroke="#187551" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-green)" />
+<path d="M937 1073H1030" fill="none" stroke="#187551" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-green)" />
+<text x="1350" y="980" fill="#142B43" font-size="17" font-weight="700" text-anchor="start">FLOW LEGEND</text>
+<path d="M1350 1001H1405" fill="none" stroke="#1467A5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-blue)" />
+<text x="1416" y="1006" fill="#506379" font-size="15" font-weight="400" text-anchor="start">Messaging requests / responses</text>
+<path d="M1350 1028H1405" fill="none" stroke="#B76A11" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-amber)" />
+<text x="1416" y="1033" fill="#506379" font-size="15" font-weight="400" text-anchor="start">Retry / dead-letter processing</text>
+<path d="M1350 1055H1405" fill="none" stroke="#7047A0" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#arr-purple)" />
+<text x="1416" y="1060" fill="#506379" font-size="15" font-weight="400" text-anchor="start">Cluster communication</text>
+<path d="M1350 1082H1405" fill="none" stroke="#187551" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-green)" />
+<text x="1416" y="1087" fill="#506379" font-size="15" font-weight="400" text-anchor="start">Observability</text>
+<rect x="30" y="1133" width="1860" height="63" rx="12" fill="#F3F6FA" stroke="#D5DFEA" stroke-width="1.5"/>
+<text x="50" y="1172" fill="#142B43" font-size="18" font-weight="700" text-anchor="start">INFRASTRUCTURE</text>
+<text x="268" y="1172" fill="#506379" font-size="18" font-weight="400" text-anchor="start">Docker Compose  •  3 brokers + Prometheus + Grafana</text>
+<text x="1050" y="1172" fill="#506379" font-size="18" font-weight="400" text-anchor="start">GitHub Actions  •  CMake / CTest + React build</text>
+<text x="344" y="438" fill="#506379" font-size="15">Bounded FIFO queue utility is separate from the WAL publish path.</text></g></svg>
